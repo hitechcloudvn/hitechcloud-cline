@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Changed
+
+1. Skills re-vendored from hitechcloud-skills v0.2.0: 51 skills (was 9), adding the ecosystem map,
+   core and product SDKs, Laravel/Rust/Go/webhooks, reseller modules, Terraform, CLI, HiTechCloud Mail,
+   AI client plugins and staff MCP rules.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
@@ -19,5 +27,6 @@ All notable changes to this project are documented here. The format follows
 4. CI: official Agent Plugins schemas, real Cline CLI load test, vendored skills check, Agent Skills
    validator, public-content scan and gitleaks. Release workflow publishes the plugin zip.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cline/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cline/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/hitechcloudvn/hitechcloud-cline/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hitechcloudvn/hitechcloud-cline/releases/tag/v0.1.0
