@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Manifests (official Agent Plugins schemas) and repository rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install check tools
+        run: python -m pip install --disable-pip-version-check jsonschema ruff
+      - name: Repository checks
+        run: python -I scripts/check_repo.py
+      - name: Ruff
+        run: |
+          ruff check scripts
+          ruff format --check scripts
+      - name: Installer smoke test (throwaway HOME)
+        run: |
+          export HOME="$(mktemp -d)"
+          python -I scripts/install.py plugin
+          test -f "$HOME/.agents/plugins/hitechcloud/plugin.json"
+          python -I scripts/install.py mcp
+          python -c "import json,os; d=json.load(open(os.path.expanduser('~/.cline/data/settings/cline_mcp_settings.json'))); assert d['mcpServers']['hitechcloud']['url']=='https://mcp.hitechcloud.vn/mcp'"
+          python -I scripts/install.py rules
+          python -I scripts/install.py uninstall
+          test ! -e "$HOME/.agents/plugins/hitechcloud"
+
+  cline-load:
+    name: Real Cline CLI loads the plugin
+    runs-on: ubuntu-latest
+    env:
+      CLINE_VERSION: "3.0.77"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Cline CLI
+        run: npm install -g "cline@${CLINE_VERSION}" --no-audit --no-fund
+      - name: Load plugin with cline config --json
+        run: |
+          export HOME="$(mktemp -d)"
+          python -I scripts/ci_cline_load.py
+      - name: Stop Cline hub daemon
+        if: always()
+        run: pkill -f cline-hub-daemon || true
+
+  public-content:
+    name: Secret and public-content scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: HiTechCloud public-content rules
+        run: python -I scripts/scan_public.py
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${archive}" "${base}/${archive}"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}" gitleaks
+          rm "${archive}" checksums.txt
+      - name: gitleaks (history and working tree)
+        run: |
+          ./gitleaks git --no-banner --redact --verbose .
+          ./gitleaks dir --no-banner --redact --verbose .
+
+  skills:
+    name: Vendored skills match hitechcloud-skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent Skills reference validator
+        run: python -m pip install --disable-pip-version-check skills-ref
+      - name: Compare with the pinned upstream tag
+        run: python -I scripts/sync_skills.py --check
+      - name: Validate each skill
+        run: for dir in skills/*/; do agentskills validate "$dir"; done

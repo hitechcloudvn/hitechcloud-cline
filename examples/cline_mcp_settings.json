@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hitechcloud": {
+      "type": "streamableHttp",
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    }
+  }
+}

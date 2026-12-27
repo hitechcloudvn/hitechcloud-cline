@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hitechcloudvn/hitechcloud-cline/schemas/cline-mcp-settings.schema.json",
+  "title": "cline_mcp_settings.json (remote servers)",
+  "description": "Subset of the Cline MCP settings format for URL-based servers, mirroring the zod schema in cline/cline sdk/packages/core/src/extensions/mcp/config-loader.ts (flat legacy form).",
+  "type": "object",
+  "required": ["mcpServers"],
+  "properties": {
+    "mcpServers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "url"],
+        "properties": {
+          "type": {"enum": ["streamableHttp", "sse"]},
+          "url": {"type": "string", "pattern": "^https://"},
+          "headers": {"type": "object", "additionalProperties": {"type": "string"}},
+          "disabled": {"type": "boolean"},
+          "timeout": {"type": "integer", "minimum": 1, "maximum": 3600},
+          "autoApprove": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
