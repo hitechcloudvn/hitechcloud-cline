@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package plugin and publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches VERSION and plugin.json
+        run: |
+          version=$(cat VERSION)
+          manifest=$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ] || [ "${manifest}" != "${version}" ]; then
+            echo "Tag ${GITHUB_REF_NAME}, VERSION ${version} and plugin.json ${manifest} must agree" && exit 1
+          fi
+
+      - name: Package
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          mkdir -p dist stage/hitechcloud
+          cp plugin.json mcp.json stage/hitechcloud/
+          cp -r skills stage/hitechcloud/skills
+          (cd stage && zip -qr "../dist/hitechcloud-cline-plugin-${ver}.zip" hitechcloud)
+          git archive --format=zip --prefix="hitechcloud-cline-${ver}/" -o "dist/hitechcloud-cline-${ver}.zip" HEAD
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          ls -l dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v ver="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## \\[" ver "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > release-notes.md
+          {
+            echo
+            echo "Install: unzip \`hitechcloud-cline-plugin-${GITHUB_REF_NAME#v}.zip\` into \`~/.agents/plugins/\`, then start a new Cline task."
+          } >> release-notes.md
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "${GITHUB_REF_NAME}" --notes-file release-notes.md --verify-tag

@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-27
+
+### Added
+
+1. Portable Agent Plugin `hitechcloud` (Agent Plugins 1.0.0, loaded natively by Cline from
+   `~/.agents/plugins/`): MCP server `hitechcloud` (`https://mcp.hitechcloud.vn/mcp`, OAuth) and the nine
+   HiTechCloud Agent Skills from hitechcloud-skills v0.1.2.
+2. Rules `rules/hitechcloud.md`, example `cline_mcp_settings.json` (OAuth and token), `llms-install.md`
+   and a 400×400 logo for the Cline MCP Marketplace.
+3. `scripts/install.py` (plugin, mcp, rules, uninstall; safe JSON merge, no secret unless asked).
+4. CI: official Agent Plugins schemas, real Cline CLI load test, vendored skills check, Agent Skills
+   validator, public-content scan and gitleaks. Release workflow publishes the plugin zip.
+
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cline/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/hitechcloudvn/hitechcloud-cline/releases/tag/v0.1.0
