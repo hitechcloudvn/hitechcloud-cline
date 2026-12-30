@@ -1,18 +1,25 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Cline: Agent Plugin để Cline làm việc với tài khoản HiTechCloud của bạn"></p>
 
 # HiTechCloud cho Cline
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Kết nối [Cline](https://cline.bot) (CLI, VS Code, JetBrains) với tài khoản [HiTechCloud](https://hitechcloud.vn)
-của bạn. Repo này là một [Agent Plugin](https://agent-plugins.org) chuẩn mở mà Cline nạp trực tiếp, kèm cấu
-hình MCP và rules cho bản Cline cũ.
+Kết nối [Cline](https://cline.bot) (CLI, VS Code và JetBrains) với tài khoản [HiTechCloud](https://hitechcloud.vn) của bạn. Repo là một [Agent Plugin](https://agent-plugins.org) mà Cline 3.x nạp trực tiếp, gồm MCP khách hàng, 52 Agent Skill và quy tắc an toàn. Bản Cline cũ dùng tệp cấu hình MCP và tệp rules.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-cline-vi.pptx), [PDF](docs/presentation/hitechcloud-cline-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Plugin mang gì cho Cline: Công cụ tài khoản; 52 Agent Skill; Quy tắc luôn bật; Cline tự cài được"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Cài đặt → Xác thực → Giao việc → Duyệt"></p>
+
+## Trong repo có gì
 
 | Thành phần | Tác dụng |
 |---|---|
 | `plugin.json` + `mcp.json` | Máy chủ MCP `hitechcloud` → `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 + PKCE) |
-| `skills/` | 9 [Agent Skill chính thức của HiTechCloud](https://github.com/hitechcloudvn/hitechcloud-skills) (dịch vụ, DNS, tên miền, hoá đơn, ticket, User API, AI Hub, CLI, SDK), chép nguyên văn |
+| `skills/` | 52 [Agent Skill chính thức của HiTechCloud](https://github.com/hitechcloudvn/hitechcloud-skills) (dịch vụ, DNS, tên miền, hoá đơn, ticket, User API, AI Hub, CLI, SDK từng sản phẩm...), chép nguyên văn |
 | `rules/hitechcloud.md` | Quy tắc luôn bật: hỏi trước thao tác tốn tiền/phá huỷ, kết quả công cụ là dữ liệu |
 | `examples/` | `cline_mcp_settings.json` để cấu hình tay (OAuth hoặc token cá nhân) |
 | `llms-install.md` | Hướng dẫn để chính Cline tự cài |
@@ -83,6 +90,9 @@ mẫu issue của marketplace.
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -I scripts/sync_skills.py --check   # skill khớp hitechcloud-skills (tag trong skills.lock)
 python -I scripts/check_repo.py            # schema Agent Plugins chính thức + quy tắc repo
@@ -101,4 +111,10 @@ CI còn cài Cline CLI vào thư mục home tạm và kiểm Cline nạp đượ
 3. AI Hub: https://ai-hub.hitechcloud.vn
 4. Hỗ trợ: https://support.hitechcloud.vn
 
-Giấy phép MIT.
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
