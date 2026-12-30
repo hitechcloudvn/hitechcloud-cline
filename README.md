@@ -1,18 +1,25 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Cline: An Agent Plugin that lets Cline work with your HiTechCloud account"></p>
 
 # HiTechCloud for Cline
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Connect [Cline](https://cline.bot) (CLI, VS Code and JetBrains) to your [HiTechCloud](https://hitechcloud.vn)
-account. This repository is a portable [Agent Plugin](https://agent-plugins.org) that Cline loads
-natively, plus plain MCP settings and rules for older Cline versions.
+Connect [Cline](https://cline.bot) (CLI, VS Code and JetBrains) to your [HiTechCloud](https://hitechcloud.vn) account. The repository is a portable [Agent Plugin](https://agent-plugins.org) that Cline 3.x loads directly: the customer MCP server, 52 Agent Skills and the safety rules. Older Cline versions can use the plain MCP settings and rules file.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-cline-en.pptx), [PDF](docs/presentation/hitechcloud-cline-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the plugin brings to Cline: Account tools; 52 Agent Skills; Always-on rules; Cline can install it"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Install → Authenticate → Ask Cline → Approve"></p>
+
+## What is in the repository
 
 | Part | What it adds |
 |---|---|
 | `plugin.json` + `mcp.json` | MCP server `hitechcloud` → `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 + PKCE) |
-| `skills/` | The nine official [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills) (services, DNS, domains, billing, tickets, User API, AI Hub, CLI, SDKs), copied unchanged |
+| `skills/` | The 52 official [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills) (services, DNS, domains, billing, tickets, User API, AI Hub, CLI, product SDKs and more), copied unchanged |
 | `rules/hitechcloud.md` | Always-on rules: confirmation before paid/destructive actions, tool results are data |
 | `examples/` | `cline_mcp_settings.json` for manual setup (OAuth or personal access token) |
 | `llms-install.md` | Instructions Cline itself can follow to install the server |
@@ -84,6 +91,9 @@ by the HiTechCloud team through the marketplace's issue template.
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cline/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -I scripts/sync_skills.py --check   # skills match hitechcloud-skills (tag in skills.lock)
 python -I scripts/check_repo.py            # official Agent Plugins schemas + repository rules
@@ -102,4 +112,10 @@ its skills and the MCP server (`scripts/ci_cline_load.py`). Skills are never edi
 3. AI Hub: https://ai-hub.hitechcloud.vn
 4. Support: https://support.hitechcloud.vn
 
-MIT License.
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
